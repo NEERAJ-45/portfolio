@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import "./portfolio.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -20,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NEERAJ Surnis — Creative Developer",
+  title: "Neeraj Surnis — Software Engineer",
   description:
-    "Creative developer crafting fast, motion-rich web products — where clean engineering meets storytelling, scroll, and a little bit of showing off.",
+    "Neeraj Surnis builds payment systems, event-driven services and web applications with Java, Spring Boot, Kafka and AWS.",
 };
 
 export default function RootLayout({
@@ -33,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body>{children}</body>
     </html>
