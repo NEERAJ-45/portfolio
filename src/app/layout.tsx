@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Neeraj Surnis — Software Engineer",
   description:
-    "Neeraj Surnis builds payment systems, event-driven services and web applications with Java, Spring Boot, Kafka and AWS.",
+    "Neeraj Surnis is a software engineer in Thane building payment systems, web interfaces and APIs with Java, Spring Boot, Kafka and React.",
 };
 
 export default function RootLayout({

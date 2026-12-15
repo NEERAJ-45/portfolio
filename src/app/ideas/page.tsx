@@ -9,14 +9,14 @@ import s from './ideas.module.css';
 const variants = ['reel','playground','stack'];
 const names = ['Infinite Reel','Interactive Playground','Cinematic Stack'];
 const title = (p:ProjectData) => p.title.split(' — ')[0];
+const total = String(work.length).padStart(2,'0');
 type Open = (p:ProjectData)=>void;
 
 function ObjectStudy({project:p}:{project:ProjectData}) {
   return <div aria-hidden="true" className={`${s.object} ${s[p.id]}`}>
     {p.id==='revpay' && <><b>RevPay</b><i/><em>••••  0241</em></>}
-    {p.id==='docmanager' && <><b>Agreement</b><i/><em>Approved</em></>}
-    {p.id==='hustle' && <><b>Neeraj Surnis</b><em>Software engineer</em><i/></>}
-    {p.id==='lms' && <><b>SQL</b><em>Chapter 01</em><i/></>}
+    {p.id==='prodigyos' && <><b>Study plan</b><i/><em>Review today</em></>}
+    {p.id==='hustle' && <><b>Job matches</b><em>Ranked by fit</em><i/></>}
   </div>;
 }
 
@@ -37,12 +37,12 @@ function Reel({open}:{open:Open}) {
     <div className={s.track}>
       {work.map((p,i)=>{
         const offset = (i-index+work.length+1)%work.length-1;
-        return <button key={p.id} data-place={offset} disabled={offset===2}
+        return <button key={p.id} data-place={offset}
           aria-label={offset===0?`Open ${title(p)}`:`Show ${title(p)}`}
           onClick={()=>offset===0?open(p):set(i)}><ObjectStudy project={p}/></button>;
       })}
     </div>
-    <div aria-live="polite"><small>{current.num} / 04</small><h2 key={current.id}>{title(current)}</h2></div>
+    <div aria-live="polite"><small>{current.num} / {total}</small><h2 key={current.id}>{title(current)}</h2></div>
     <div className={s.controls}>
       <button aria-label="Previous project" onClick={()=>step(-1)}>←</button>
       <button onClick={()=>open(current)}>Explore project ↗</button>
@@ -79,7 +79,7 @@ function Stack({open}:{open:Open}) {
   return <section className={s.stack} aria-label="Cinematic Stack" tabIndex={0}>
     {work.map((p,i)=><article key={p.id}>
       <div className={s.sheet}>
-        <div><small>{p.num} / 04</small><h2>{title(p)}</h2><p>{p.shortDesc}</p>
+        <div><small>{p.num} / {total}</small><h2>{title(p)}</h2><p>{p.shortDesc}</p>
           <button onClick={()=>open(p)}>Explore project ↗</button></div>
         <ObjectStudy project={p}/>
         <small>{i===work.length-1?'End of collection':'Scroll for next project ↓'}</small>

@@ -21,16 +21,13 @@
 .revpay { border-radius:6% / 10%; background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 5px,#fff3 6px,transparent 7px), linear-gradient(120deg,#aaddff,#5bafff 32%,#e1f1ff 55%,#5898eb 80%); box-shadow:inset 1px 2px 2px white,0 4px #4e7097; }
 .revpay i { top:42%; height:20%; width:17%; border-radius:16%; background:repeating-linear-gradient(90deg,#806a48 0 1px,transparent 1px 33%),linear-gradient(45deg,#ce9d52,#fff6c4,#b08848); }
 .revpay::after { content:''; position:absolute; right:10%; bottom:12%; width:12%; aspect-ratio:1; background:#12294a; border-radius:50%; box-shadow:1.6vw 0 #ffffffba; }
-.docmanager,.hustle { background:#f6f4ea; box-shadow:5px 6px #c7c9c7,10px 12px #8a9194; }
-.docmanager i,.hustle i { inset:40% 8% 32%; background:repeating-linear-gradient(#667483 0 7%,transparent 7% 30%); }
-.docmanager em { color:#1748a4; border:1px solid; padding:0 4%; transform:rotate(-8deg); left:auto; right:8%; }
-.hustle { background:#d8e7ff; border-left:8px solid #4874dc; }
+.prodigyos { background:#fff7de; border-radius:4%; box-shadow:0 5px #d6c5a4,0 10px #f98c5c; }
+.prodigyos i { inset:40% 8% 30%; background:repeating-linear-gradient(90deg,#e9b777 0 12%,transparent 12% 14.5%); }
+.prodigyos em { color:#903916; }
+.hustle { background:#d8e7ff; border-left:8px solid #4874dc; box-shadow:5px 6px #c7c9c7,10px 12px #8a9194; }
 .hustle em { top:32%; }
-.hustle i { top:56%; bottom:14%; }
+.hustle i { inset:53% 8% 13%; background:linear-gradient(#3456a9 0 0) 0 0/100% 21%,linear-gradient(#4874dc 0 0) 0 50%/72% 21%,linear-gradient(#7399ee 0 0) 0 100%/48% 21%; background-repeat:no-repeat; }
 .hustle::after { content:''; position:absolute; right:4%; top:25%; width:30%; aspect-ratio:1; border-radius:50%; border:4px solid #3864ce; background:linear-gradient(125deg,white,#80afff8a,transparent); box-shadow:2px 8px 10px #21345055; }
-.lms { background:linear-gradient(90deg,#f1ebe1 0%,#fffdf3 38%,#ada69d 50%,#e5e1d7 51%,#fff9ea); border-radius:8% 8% 4% 4%; box-shadow:0 6px #bab1a4,0 12px #f98c5c; }
-.lms b { font-size:17cqw; }
-.lms i { inset:14% 8% 18% 56%; background:repeating-linear-gradient(#a58979 0 3%,transparent 3% 12%); }
 
 .reel { display:grid; justify-items:center; align-content:center; gap:24px; text-align:center; overflow:auto; padding:24px 0; touch-action:pan-y pinch-zoom; background:radial-gradient(ellipse at 50% 25%,#294875,transparent 66%); }
 .track { display:grid; place-items:center; width:100vw; height:clamp(160px,45svh,600px); perspective:1100px; overflow:clip; }
@@ -38,7 +35,6 @@
 .track [data-place='0'] { z-index:1; }
 .track [data-place='-1'] { transform:translateX(-110%) translateZ(-300px) rotateY(38deg) rotate(-14deg); opacity:.6; }
 .track [data-place='1'] { transform:translateX(110%) translateZ(-300px) rotateY(-38deg) rotate(14deg); opacity:.6; }
-.track [data-place='2'] { opacity:0; transform:translateZ(-800px); pointer-events:none; }
 .reel h2 { font-size:clamp(30px,6vw,100px); margin-top:8px; max-width:94vw; }
 .controls button,.dock button,.sheet button { border:1px solid #ffffff59; }
 .controls button:nth-child(2),.sheet button { color:#081527; background:var(--accent); }
@@ -49,6 +45,7 @@
 .field { width:max(116%,740px); min-height:max(120%,700px); display:grid; grid-template-columns:1fr 1fr; place-items:center; }
 .field button { width:clamp(230px,26vw,450px); display:grid; gap:32px; justify-items:center; }
 .field button:nth-child(even) { translate:-12% 12%; }
+.field button:last-child { grid-column:1 / -1; }
 .field button > b { font-size:clamp(16px,1.55vw,26px); letter-spacing:-.04em; }
 .field .object { transform:perspective(800px) rotateY(20deg) rotate(-12deg); }
 .field button:nth-child(even) .object { transform:perspective(800px) rotateY(-20deg) rotate(10deg); }
@@ -63,7 +60,6 @@
 .sheet > small { position:absolute; bottom:24px; left:7vw; }
 .stack article:nth-child(2) .sheet { background:#35322e; }
 .stack article:nth-child(3) .sheet { background:#242440; }
-.stack article:nth-child(4) .sheet { background:#40241c; }
 @media (max-width:800px) {
   .picker { display:none; }
   .bar select { display:block; }
