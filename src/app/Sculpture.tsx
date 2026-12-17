@@ -1,8 +1,6 @@
 'use client';
 
-import {Suspense, useEffect, useRef, useState, type ReactNode} from 'react';
-import {useSearchParams} from 'next/navigation';
-import styles from './hero.module.css';
+import {useRef, useState, type ReactNode} from 'react';
 import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
@@ -19,49 +17,8 @@ export function Stack({items}: {items: {id:string; title:string; num:string; pre
   </div>;
 }
 
-const shapes = ['metal','ocean','dust'];
-const names = ['Liquid Metal','Digital Ocean','Cosmic Dust'];
-
-function choose(shape:string){
-  const url=new URL(location.href);
-  url.searchParams.set('__variant',shape);
-  history.replaceState(null,'',url);
-}
-
-function Preview(){
-  const index=shapes.indexOf(useSearchParams().get('__variant')??'');
-  const [hidden,hide]=useState(false);
-  useEffect(()=>{
-    if(index<0) return;
-    function keys(e:KeyboardEvent){
-      if(e.defaultPrevented || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey || scrollY>=innerHeight ||
-        (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable],.game'))) return;
-      if(e.key.toLowerCase()==='h') hide(v=>!v);
-      const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:['ArrowLeft','ArrowUp'].includes(e.key)?-1:0;
-      if(delta){e.preventDefault(); choose(shapes[(index+delta+3)%3]);}
-    }
-    window.addEventListener('keydown',keys);
-    return ()=>window.removeEventListener('keydown',keys);
-  },[index]);
-  return <>
-    <Scene shape={shapes[index]}/>
-    {index>=0 && <aside className={styles.picker} aria-label="Hero previews">
-      {!hidden && <>
-        <div role="group" aria-labelledby="shape-label">
-          <div id="shape-label">↳ Hero shape</div>
-          {names.map((name,i)=><button key={name} aria-pressed={index===i} onClick={()=>choose(shapes[i])}>{name}</button>)}
-        </div>
-        <select aria-label="Hero shape" value={shapes[index]} onChange={e=>choose(e.target.value)}>
-          <optgroup label="Hero shape">{names.map((name,i)=><option key={name} value={shapes[i]}>{name}</option>)}</optgroup>
-        </select>
-      </>}
-      <button aria-label={hidden?'Show picker':'Hide picker'} onClick={()=>hide(!hidden)}>{hidden?'Show':'Hide'} · H</button>
-    </aside>}
-  </>;
-}
-
 export default function Sculpture(){
-  return <Suspense fallback={<div className="world"/>}><Preview/></Suspense>;
+  return <Scene shape="ocean"/>;
 }
 
 const metalVertex = `

@@ -17,6 +17,20 @@ try {
     assert.deepEqual(await page.locator('#projects h3').allInnerTexts(), [
       'RevPay', 'ProdigyOS', 'HustleAI',
     ]);
+    const backgrounds = await page.evaluate(() => {
+      const rgb = el => getComputedStyle(el).backgroundColor;
+      return {
+        cards: [...document.querySelectorAll('#projects .stack-card')].map(rgb),
+        journey: rgb(document.querySelector('#journey')),
+        currents: rgb(document.querySelector('#background').parentElement),
+        contact: rgb(document.querySelector('#contact')),
+        footer: rgb(document.querySelector('footer')),
+      };
+    });
+    for (const [name, value] of Object.entries(backgrounds)) {
+      const values = Array.isArray(value) ? value : [value];
+      assert.ok(values.every(v => v === 'rgb(14, 16, 15)'), `${name} background mismatch: ${values.join(', ')}`);
+    }
     if (width === 1440) {
       const scene = page.locator('canvas');
       await scene.waitFor();
@@ -25,7 +39,8 @@ try {
       await page.getByRole('button',{name:'Pause motion'}).click();
       await page.getByRole('button',{name:'Resume motion'}).click();
       await page.emulateMedia({reducedMotion:'reduce'});
-      await scene.waitFor({state:'detached'});
+      await page.getByRole('button',{name:'Pause motion'}).waitFor({state:'hidden'});
+      await scene.waitFor();
       assert.ok(await page.locator('h1').isVisible());
       await page.emulateMedia({reducedMotion:'no-preference'});
     }
