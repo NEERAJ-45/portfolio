@@ -279,6 +279,8 @@ function Scene({shape}:{shape?:string}) {
           }else if(dust) orbit.rotation.set(.86+y*.7,.25+x*.5,spin+.05*t);
           else orbit.rotation.set(.55+y*.85+closing, .36+x+.3*Math.sin(t*.37), t*.13+dive*1.8);
           renderer.render(scene,camera);
+          // Keep the initial wave visible until the canvas has a frame to show.
+          if (!canvas.parentNode) root.append(canvas);
         };
         const resizeScene=()=>{fit(); if(!moving) render(0);};
         resizeScene();
@@ -287,9 +289,8 @@ function Scene({shape}:{shape?:string}) {
           if(entries[0].isIntersecting) renderer.setAnimationLoop(render);
           else renderer.setAnimationLoop(null);
         });
-        root.append(canvas);
         if(moving) observer.observe(root);
-        canvas.addEventListener('webglcontextlost',()=>canvas.remove(),{signal});
+        canvas.addEventListener('webglcontextlost',()=>{observer.disconnect(); renderer.setAnimationLoop(null); canvas.remove();},{signal});
         dispose = () => {
           observer.disconnect(); renderer.setAnimationLoop(null);
           geometry.dispose(); material.dispose(); renderer.dispose(); canvas.remove();
@@ -300,7 +301,12 @@ function Scene({shape}:{shape?:string}) {
     return ()=>media.revert();
   },{dependencies:[paused,shape],revertOnUpdate:true});
   return <>
-    <div className="world" data-shape={shape} aria-hidden="true" ref={host}/>
+    <div className="world" data-shape={shape} aria-hidden="true" ref={host}>
+      <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#57bdff" strokeWidth="2" strokeLinecap="round" strokeDasharray="0 6">
+        <defs><path id="crest" d="M-300 0 Q-150 -100 0 0 T300 0 T600 0 T900 0 T1200 0 T1500 0"/></defs>
+        {Array.from({length:48},(_,i)=><use key={i} href="#crest" x={i*8-188} y={190+i*6} opacity={.3+i*.01}/>)}
+      </svg>
+    </div>
     <button className="motion" aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused?'Resume':'Pause'} motion</button>
   </>;
 }

@@ -30,7 +30,7 @@ export default function ContactForm() {
     <label>Email<input name="email" type="email" autoComplete="email" disabled={busy} required/></label>
     <label>Subject (optional)<input name="subject" disabled={busy}/></label>
     <label>Message<textarea name="message" rows={4} disabled={busy} required/></label>
-    <button className="action" disabled={busy}>Send message</button>
+    <button className="action" disabled={busy} aria-busy={busy}>{busy ? 'Sending…' : 'Send message'}</button>
     <div role="status">{status}</div>
   </form>;
 }
