@@ -1,6 +1,9 @@
 'use client';
 
-import {useRef, type PointerEvent} from 'react';
+import {useRef, useState} from 'react';
+import {FaJava, FaDatabase, FaCode, FaServer, FaShieldAlt, FaKey, FaSearch, FaSyncAlt, FaCertificate, FaHeadset, FaCloud, FaCheckDouble} from 'react-icons/fa';
+import {TbBrandCSharp} from 'react-icons/tb';
+import {SiTypescript, SiJavascript, SiPython, SiSpringboot, SiSpring, SiHibernate, SiDotnet, SiFastapi, SiOpenapiinitiative, SiApachekafka, SiJsonwebtokens, SiReact, SiNextdotjs, SiPostgresql, SiMongodb, SiRedis, SiDocker, SiJunit5, SiJest, SiPostman, SiGit, SiJira} from 'react-icons/si';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {useGSAP} from '@gsap/react';
@@ -8,15 +11,15 @@ import s from './record.module.css';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const skills: [string, string[]][] = [
-  ['Languages', ['Java', 'TypeScript', 'JavaScript', 'Python', 'C#', 'SQL', 'PL/SQL']],
-  ['Backend', ['Spring Boot', 'Spring Data JPA', 'Hibernate', 'ASP.NET', 'FastAPI', 'REST', 'OpenAPI', 'Kafka', 'JWT', 'RBAC']],
-  ['Frontend', ['React', 'Next.js', 'React Native']],
-  ['Data', ['PostgreSQL', 'Oracle', 'MongoDB', 'Redis']],
-  ['Platform', ['Docker', 'Azure DevOps CI/CD']],
-  ['QA & security', ['JUnit 5', 'Mockito', 'Jest', 'Postman', 'code review', 'certificate-based authentication']],
-  ['Practices', ['Production support', 'root-cause analysis', 'Agile/Scrum', 'Git', 'Jira']],
-];
+const skills = [
+  ['Languages', {Java:FaJava, TypeScript:SiTypescript, JavaScript:SiJavascript, Python:SiPython, 'C#':TbBrandCSharp, SQL:FaDatabase, 'PL/SQL':FaCode}],
+  ['Backend', {'Spring Boot':SiSpringboot, 'Spring Data JPA':SiSpring, Hibernate:SiHibernate, 'ASP.NET':SiDotnet, FastAPI:SiFastapi, REST:FaServer, OpenAPI:SiOpenapiinitiative, Kafka:SiApachekafka, JWT:SiJsonwebtokens, RBAC:FaKey}],
+  ['Frontend', {React:SiReact, 'Next.js':SiNextdotjs, 'React Native':SiReact}],
+  ['Data', {PostgreSQL:SiPostgresql, Oracle:FaDatabase, MongoDB:SiMongodb, Redis:SiRedis}],
+  ['Platform', {Docker:SiDocker, 'Azure DevOps CI/CD':FaCloud}],
+  ['QA & security', {'JUnit 5':SiJunit5, Mockito:FaCheckDouble, Jest:SiJest, Postman:SiPostman, 'code review':FaShieldAlt, 'certificate-based authentication':FaCertificate}],
+  ['Practices', {'Production support':FaHeadset, 'root-cause analysis':FaSearch, 'Agile/Scrum':FaSyncAlt, Git:SiGit, Jira:SiJira}],
+] as const;
 
 const education = [
   {start:2020, end:2023, when:'Jun 2020 — May 2023', title:'Diploma, Computer Engineering', place:'LESP, Kupwad', stat:'89%', label:'Final score'},
@@ -110,54 +113,62 @@ function Education() {
   </section>;
 }
 
-const bands = [
-  {title: 'Interface', note: 'What people touch', categories: ['Languages', 'Frontend']},
-  {title: 'Systems', note: 'What keeps it running', categories: ['Backend', 'Data', 'Platform']},
-  {title: 'Craft', note: 'How it stays reliable', categories: ['QA & security', 'Practices']},
-];
-const tools = new Map(skills);
+function Toolbox() {
+  const board = useRef<HTMLDivElement>(null);
+  const [selected, select] = useState('');
+  useGSAP(()=>{
+    const root = board.current!;
+    const cpu = root.querySelector<HTMLElement>(`.${s.cpu}`)!;
+    const modules = root.querySelectorAll('article');
+    // Route from actual module edges so wrapping labels cannot detach a trace.
+    const layout = new ResizeObserver(()=>{
+      const x = cpu.offsetLeft + cpu.offsetWidth/2, y = cpu.offsetTop + cpu.offsetHeight/2;
+      modules.forEach((item,i)=>{
+        const mobile = cpu.offsetTop < modules[0].offsetTop && cpu.offsetLeft < modules[0].offsetLeft;
+        const left = item.offsetLeft + item.offsetWidth/2 < x;
+        const start = item.offsetLeft + (left ? item.offsetWidth : 0);
+        const top = item.offsetTop + item.offsetHeight/2;
+        const lane = mobile ? 10+i*4 : x + (left ? -1 : 1)*(8+i*4);
+        const bend = Math.min(24, Math.abs(start-lane)/2, Math.abs(top-y));
+        const d = `M${start} ${top} H${lane+(left?-bend:bend)} L${lane} ${top+Math.sign(y-top)*bend} V${y} H${x}`;
+        item.querySelectorAll('svg[data-route] path').forEach(path=>path.setAttribute('d',d));
+      });
+    });
+    layout.observe(root);
+    modules.forEach(item=>layout.observe(item));
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)',()=>{
+      modules.forEach(trigger=>gsap.from(trigger,{'--power':0, ease:'none',
+        scrollTrigger:{trigger,start:'top 98%',end:'top 72%',scrub:true}}));
+    });
+    return ()=>{layout.disconnect(); media.revert();};
+  },{scope:board});
 
-function Head({id, label, title, copy}: {id: string, label: string, title: string, copy: string}) {
-  return <div className={s.head}>
-    <small>{id} / {label}</small>
-    <h2>{title}<span>.</span></h2>
-    <p>{copy}</p>
-  </div>;
-}
-
-function Currents() {
-  const scan = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const box = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX-box.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY-box.top}px`);
-  };
-  const reset = (e: PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.style.removeProperty('--mx');
-    e.currentTarget.style.removeProperty('--my');
-  };
-  return <div className={s.currents}>
-    <Education/>
-    <section id="skills" className={`${s.section} ${s.currentsTools}`}>
-      <Head id="06" label="Toolkit" title="Full toolbox" copy="Seven groups, arranged from the interface down to the systems and craft that keep production steady."/>
-      <div className={s.bands} onPointerMove={scan} onPointerLeave={reset}>
-        {bands.map((band, index)=><article className={s.band} key={band.title}>
-          <div className={s.bandHead}><small>0{index+1}</small><div><h3>{band.title}</h3><span>{band.note}</span></div></div>
-          <div className={s.categories}>
-            {band.categories.map(name=>{
-              const list = tools.get(name) ?? [];
-              return <div className={s.category} key={name}>
-                <h4>{name}</h4>
-                <ul className={s.chips}>{list.map(tool=><li key={tool}>{tool}</li>)}</ul>
-              </div>;
-            })}
-          </div>
-        </article>)}
-      </div>
-    </section>
-  </div>;
+  return <section id="skills" className={s.section} aria-labelledby="toolbox-title">
+    <div className={s.head}>
+      <small>06 / Engineering</small>
+      <h2 id="toolbox-title">Toolbox<span>.</span></h2>
+      <p>Select a chip to light its path to the processor.</p>
+    </div>
+    <div className={s.board} ref={board}>
+      <div className={s.cpu} aria-hidden="true"><b>NS</b></div>
+      {skills.map(([name,tools],i)=><article key={name} className={s.module}>
+        <svg data-route="" aria-hidden="true" className={s.route}>
+          <path transform="translate(-4 -4)"/><path transform="translate(4 4)"/>
+          <path/><path pathLength="100"/>
+        </svg>
+        <h3><small>0{i+1}</small>{name}</h3>
+        <div className={s.chips}>
+          {Object.entries(tools).map(([tool,Icon])=><button key={tool} type="button"
+            aria-pressed={selected===tool} onClick={()=>select(selected===tool?'':tool)}>
+            <Icon aria-hidden="true"/>{tool}
+          </button>)}
+        </div>
+      </article>)}
+    </div>
+  </section>;
 }
 
 export default function Record() {
-  return <div className={s.record}><Currents/></div>;
+  return <div className={s.record}><div className={s.currents}><Education/><Toolbox/></div></div>;
 }
